@@ -1,3 +1,6 @@
+# python byte files
+*.pyc
+
 # Nuxt dev/build outputs
 .output
 .data

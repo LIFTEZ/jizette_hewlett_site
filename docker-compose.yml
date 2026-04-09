@@ -1,0 +1,22 @@
+version: '3'
+services:
+  frontend:
+    container_name: nuxt_frontend
+    restart: always
+    build:
+      context: .
+      dockerfile: ./docker/nuxt/Dockerfile
+    ports:
+      - "8083:3000"
+
+  backend:
+    container_name: django_backend
+    restart: always
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    command: ["gunicorn", "-w", "3", "app.wsgi:application", "--bind", "0.0.0.0:8000", "--log-file=-", "--access-logfile=-", "--log-level", "debug"]
+    ports:
+      - "8000:8000"
+
+
