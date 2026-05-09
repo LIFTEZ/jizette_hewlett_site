@@ -4,7 +4,7 @@
 </script>
 
 <template>
-About page
+HELLO FROM HOME PAGE WELCOME TO THE Shop page
 
 
 </template>
